@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>CFBundleName</key><string>鲸鱼娘</string>
+<key>CFBundleDisplayName</key><string>鲸鱼娘</string>
+<key>CFBundleExecutable</key><string>WhalePiano</string>
+<key>CFBundleIdentifier</key><string>local.tide.whalepiano.desktop</string>
+<key>CFBundleIconFile</key><string>Whale.icns</string>
+<key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>670</string>
+<key>CFBundleShortVersionString</key><string>6.7</string>
+<key>LSMinimumSystemVersion</key><string>14.2</string>
+<key>LSUIElement</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSAudioCaptureUsageDescription</key><string>鲸鱼娘需要听取这台 Mac 正在播放的声音，在本机识别主旋律，带动手指和琴键。音频不保存、不上传。</string>
+<key>NSMicrophoneUsageDescription</key><string>开启唤醒后在本机听取“大肥鱼”。唤醒后仅在选择云端转写时将下一条短录音交给所选服务，随时可在桌宠菜单关闭。</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>仅在本机识别“大肥鱼”唤醒词和本机模式下的普通话指令。</string>
+</dict>
+</plist>

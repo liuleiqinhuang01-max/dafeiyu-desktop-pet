@@ -1,0 +1,68 @@
+{
+  "yuyujiang": {
+    "archive_sha256": "f7ff18369018f324d60aa618450cfdea9bd8158fbdbf799f148d15cde2691eed",
+    "files": {
+      "MODEL_CARD.txt": {
+        "sha256": "6886a369cf038eba16ccbfb6a8776362ecbc303516f003c0dcc2283d5d1a2c00",
+        "size": 991
+      },
+      "date.fst": {
+        "sha256": "eb8aa079ae3cb81d8f4404992f39d61a0cb990947512b5b8d1e54d1f6980e718",
+        "size": 59154
+      },
+      "lexicon.txt": {
+        "sha256": "003e76f89fec389ec109b557f47cc315a1ac31a99091f0cc9d15949f9024416b",
+        "size": 2064505
+      },
+      "model.onnx": {
+        "sha256": "e70c2117881c9273fca98570b1c99590d0a3590e9102e0905e493d078ab4f97a",
+        "size": 63516207
+      },
+      "number.fst": {
+        "sha256": "743f402181fcfebf76cc2f0546b71fa26476e626fbe4e460fb7b4c3a7a8bd5bd",
+        "size": 64482
+      },
+      "phone.fst": {
+        "sha256": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7",
+        "size": 88630
+      },
+      "tokens.txt": {
+        "sha256": "e9e6d2838a2676749adbf0376c4cf3c3cd28eb27ed953dcc2adcab8db3c33ba7",
+        "size": 485
+      }
+    }
+  },
+  "yuyujie": {
+    "archive_sha256": "6487e8f7f17392b53b835959bf438d1de661ad3f20354aeb9e1493f49117ecf5",
+    "files": {
+      "MODEL_CARD.txt": {
+        "sha256": "8d8411f0d693655e9f0ded9b755c057a49ffc63edc406e85da21c94e83c999d7",
+        "size": 963
+      },
+      "date.fst": {
+        "sha256": "eb8aa079ae3cb81d8f4404992f39d61a0cb990947512b5b8d1e54d1f6980e718",
+        "size": 59154
+      },
+      "lexicon.txt": {
+        "sha256": "003e76f89fec389ec109b557f47cc315a1ac31a99091f0cc9d15949f9024416b",
+        "size": 2064505
+      },
+      "model.onnx": {
+        "sha256": "e313d6be857ba70c7be7d8b89355abcfd0d9a47ffd598d04929cc5162ea444d1",
+        "size": 63516207
+      },
+      "number.fst": {
+        "sha256": "743f402181fcfebf76cc2f0546b71fa26476e626fbe4e460fb7b4c3a7a8bd5bd",
+        "size": 64482
+      },
+      "phone.fst": {
+        "sha256": "1ac2b6fa56b1442320c4de7db08353bab8963a2b57f365eebcdd3a2d3562f8d7",
+        "size": 88630
+      },
+      "tokens.txt": {
+        "sha256": "e9e6d2838a2676749adbf0376c4cf3c3cd28eb27ed953dcc2adcab8db3c33ba7",
+        "size": 485
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+diff --git a/inference.py b/inference.py
+index 84d673b..98e7108 100644
+--- a/inference.py
++++ b/inference.py
+@@ -325,9 +325,32 @@ def main(args):
+     if f0_condition:
+         F0_ori = f0_fn(ori_waves_16k[0], thred=0.03)
+         F0_alt = f0_fn(converted_waves_16k[0], thred=0.03)
+-
+-        F0_ori = torch.from_numpy(F0_ori).to(device)[None]
+-        F0_alt = torch.from_numpy(F0_alt).to(device)[None]
++        # Optional local score anchor: retain consonants, timing and natural pitch motion.
++        # Only correct large F0 tracking spikes inside written notes; never extrapolate missing music.
++        plan_path=os.environ.get("DAFEIYU_SCORE_PLAN")
++        if plan_path:
++            import json
++            from scipy.ndimage import median_filter
++            plan=json.load(open(plan_path));grid=np.arange(len(F0_alt))*.01
++            original=F0_alt.copy();adjusted=0
++            for word in plan["syllables"]:
++                for note in word["notes"]:
++                    a=note["on"]/plan["rate"];b=note["off"]/plan["rate"]
++                    indices=np.flatnonzero((grid>=a+.025)&(grid<b-.02)&(original>1))
++                    if len(indices)<3:continue
++                    center=440*2**((note["midi"]-69)/12)
++                    delta=12*np.log2(original[indices]/center)
++                    smooth=median_filter(delta,size=3,mode="nearest")
++                    outliers=np.abs(delta-smooth)>.8
++                    corrected=np.where(outliers,smooth,delta)
++                    corrected=np.clip(corrected,-.85,.85)
++                    blend=np.clip(np.minimum((grid[indices]-a)/.045,(b-grid[indices])/.045),0,1)
++                    change=(np.abs(delta-corrected)>.1);adjusted+=int(change.sum())
++                    F0_alt[indices]=center*2**((delta*(1-blend)+corrected*blend)/12)
++            print("Score-conditioned F0 corrections:",adjusted,flush=True)
++
++        F0_ori = torch.from_numpy(F0_ori).float().to(device)[None]
++        F0_alt = torch.from_numpy(F0_alt).float().to(device)[None]
+ 
+         voiced_F0_ori = F0_ori[F0_ori > 1]
+         voiced_F0_alt = F0_alt[F0_alt > 1]
+@@ -368,7 +391,7 @@ def main(args):
+         chunk_cond = cond[:, processed_frames:processed_frames + max_source_window]
+         is_last_chunk = processed_frames + max_source_window >= cond.size(1)
+         cat_condition = torch.cat([prompt_condition, chunk_cond], dim=1)
+-        with torch.autocast(device_type=device.type, dtype=torch.float16 if fp16 else torch.float32):
++        with torch.autocast(device_type=device.type, dtype=torch.float16, enabled=fp16):
+             # Voice Conversion
+             vc_target = model.cfm.inference(cat_condition,
+                                                        torch.LongTensor([cat_condition.size(1)]).to(mel2.device),

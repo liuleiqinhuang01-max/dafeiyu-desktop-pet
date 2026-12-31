@@ -1,0 +1,16 @@
+Salamander Grand Piano V3 — Yamaha C5
+Piano recordings by Alexander Holm. Retuning by Markus Fiedler.
+SFZ remapping and per-note offset data by kinwie.
+Licensed under Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+https://creativecommons.org/licenses/by/3.0/
+https://sfzinstruments.github.io/pianos/salamander/
+https://github.com/sfzinstruments/SalamanderGrandPiano
+Original source: https://archive.org/details/SalamanderGrandPianoV3
+
+For this build of Whale Piano, 17 stereo root notes (C2 through C6)
+from velocity layers 6, 9 and 12 have been selected, onset trimmed,
+tuned, level adjusted, resampled to 44.1 kHz and faded to 3.6 seconds.
+The files are 24-bit PCM WAV. See manifest.json for the source file names,
+original blob IDs, processing parameters and checksums of the edited files.
+Attribution and the CC BY 3.0 license apply to these recordings separately
+from the character artwork, voice and application. No endorsement implied.

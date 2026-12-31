@@ -1,0 +1,16 @@
+__pycache__/
+build/
+dist/
+*.spec
+*.wav
+*.mid
+*.safetensors
+*.pth
+*.pt
+*.onnx
+*.bin
+*.tar.bz2
+*.fst
+venv/
+models/
+downloads/
